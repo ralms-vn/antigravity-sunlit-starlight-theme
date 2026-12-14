@@ -1,0 +1,14 @@
+# Dependencies & runtime
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local env & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local promo video project
+tiktok-promo/

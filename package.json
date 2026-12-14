@@ -1,0 +1,21 @@
+{
+  "name": "antigravity-sunlit-starlight-theme",
+  "version": "1.0.0",
+  "description": "A living 20-minute Day / Sunset / Night / Dawn liquid glass theme for Antigravity with an Antigravity logo splash, 4-level Effort Slider, and interactive Psyduck pet.",
+  "type": "module",
+  "license": "MIT",
+  "author": "dnjiee_des_vn (https://github.com/ralms-vn)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ralms-vn/antigravity-sunlit-starlight-theme.git"
+  },
+  "scripts": {
+    "start": "node apply-live.mjs",
+    "splash": "node apply-live.mjs --splash",
+    "watch": "node watch-theme.mjs",
+    "remove": "node apply-live.mjs --remove"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
