@@ -887,6 +887,43 @@ html[data-av-mode="dark"] [data-av-stats-card="1"] p {
 html[data-av-mode="dark"] [data-av-stats-card="1"] :is(strong, b, h1, h2, h3, [class*="font-semibold"], [class*="font-medium"], [class*="font-bold"]) {
   color: #f4f7ff !important;
 }
+/* Markdown tables & table header row (fix dark unreadable thead/th!) */
+[data-testid="conversation-view"] table {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+html[data-av-mode="dark"] [data-testid="conversation-view"] table {
+  background: rgba(16, 24, 54, 0.42) !important;
+  border-color: rgba(191, 207, 255, 0.22) !important;
+}
+[data-testid="conversation-view"] :is(thead, thead tr, th) {
+  background: rgba(14, 165, 233, 0.16) !important;
+  background-color: rgba(14, 165, 233, 0.16) !important;
+  color: #0b2236 !important;
+  font-weight: 700 !important;
+  border-color: rgba(14, 165, 233, 0.28) !important;
+}
+html[data-av-mode="dark"] [data-testid="conversation-view"] :is(thead, thead tr, th) {
+  background: rgba(99, 102, 241, 0.34) !important;
+  background-color: rgba(99, 102, 241, 0.34) !important;
+  color: #f4f7ff !important;
+  text-shadow: 0 1px 4px rgba(5, 8, 22, 0.65) !important;
+  border-color: rgba(165, 180, 252, 0.28) !important;
+}
+[data-testid="conversation-view"] :is(tbody, tbody tr, td) {
+  background: transparent !important;
+  color: var(--av-ink) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+html[data-av-mode="dark"] [data-testid="conversation-view"] :is(tbody, tbody tr, td) {
+  border-color: rgba(191, 207, 255, 0.16) !important;
+}
+[data-testid="conversation-view"] tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+html[data-av-mode="dark"] [data-testid="conversation-view"] tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
 [role="dialog"] p, [role="dialog"] span, [role="dialog"] label, [role="dialog"] div { color: var(--av-ink); }
 [role="dialog"] [class*="text-muted"], [role="dialog"] [class*="text-foreground/"] { color: var(--av-muted) !important; }
 
