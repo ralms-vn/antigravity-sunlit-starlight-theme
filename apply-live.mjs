@@ -840,11 +840,21 @@ div.overflow-hidden.h-full.min-h-0.bg-background:not(:has([data-testid="conversa
   -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
   color: var(--av-ink) !important;
 }
-div[class*="sticky"][class*="top-0"] {
+div[class*="sticky"][class*="top-0"]:not(.md-table-host > div):not([class*="-mb-8"]) {
   background: var(--av-dialog-bg) !important;
   backdrop-filter: blur(20px) saturate(155%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
   border-bottom: 1px solid var(--av-border) !important;
+}
+/* Keep floating Markdown table action strip (expand / more) completely transparent! */
+.md-table-host > div[class*="sticky"],
+.md-table-host > div[class*="-mb-8"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 /* Home / New Conversation Overview Stats Card ("What's up next?") */
 [data-av-stats-card="1"] {
@@ -1574,7 +1584,7 @@ const expr = REMOVE ? `
     stale.removeAttribute('data-av-scanned');
     stale.removeAttribute('data-av-btn-scanned');
   }
-  for (const tb of document.querySelectorAll('[data-testid="window-controls-reserve"], [data-testid="custom-window-controls"], [data-testid="pane-titlebar-toolbar"] [data-av-sync-dark], [class*="bg-[var(--shell-canvas)]"][data-av-sync-dark]')) {
+  for (const tb of document.querySelectorAll('[data-testid="window-controls-reserve"], [data-testid="custom-window-controls"], [data-testid="pane-titlebar-toolbar"] [data-av-sync-dark], [class*="bg-[var(--shell-canvas)]"][data-av-sync-dark], .md-table-host > div[data-av-sync-dark]')) {
     tb.removeAttribute('data-av-sync-dark');
   }
   for (const sbBtn of document.querySelectorAll('.bg-sidebar [data-av-new-btn]')) {
@@ -2178,7 +2188,7 @@ const expr = REMOVE ? `
     // Scan dialogs/menus/approval cards/composer/headers (skip heavy #av-world-stage & already-checked elements!)
     for (const el of document.querySelectorAll('div, section, main, form, aside, article')) {
       if (el.hasAttribute('data-av-scanned')) continue;
-      if (el.closest('#av-world-stage, #av-psy-pet, #av-ext-effort, #av-world-controls, #av-launch-splash, pre, [data-testid="pane-titlebar-toolbar"], [data-testid="window-controls-reserve"], [data-testid="custom-window-controls"]')) continue;
+      if (el.closest('#av-world-stage, #av-psy-pet, #av-ext-effort, #av-world-controls, #av-launch-splash, pre, .md-table-host, [data-testid="pane-titlebar-toolbar"], [data-testid="window-controls-reserve"], [data-testid="custom-window-controls"]')) continue;
       if (el.id === 'arctic-violet-lg-lens' || el.id === 'arctic-violet-lg-svg') continue;
       if (el.hasAttribute('data-av-dialog') || el.hasAttribute('data-av-popover')) {
         el.setAttribute('data-av-scanned', '1');
