@@ -740,8 +740,11 @@ html[data-av-mode="dark"] .agy-user-bubble {
 }
 
 /* Sync Tailwind host CSS tokens */
-:root, html, body, .dark, [data-theme="dark"] {
+:root, html, body, .dark, [data-theme="dark"], .agy-inset-shell {
   --background: transparent !important;
+  --shell-canvas: transparent !important;
+  --shell: transparent !important;
+  --row-bg: transparent !important;
   --foreground: var(--av-ink) !important;
   --card: var(--av-card-bg) !important;
   --card-foreground: var(--av-ink) !important;
@@ -758,6 +761,17 @@ html[data-av-mode="dark"] .agy-user-bubble {
   --primary: #4f46e5 !important;
   --primary-foreground: #ffffff !important;
   color: var(--av-ink) !important;
+}
+/* Fix black background & thick black shadows when opening split Browser tabs */
+body[data-has-browser-hole="true"] [data-split-panes] .agy-sheet[data-sheet-inset] [data-tiling-pane] > [data-pane-id] > :first-child,
+body[data-has-browser-hole="true"] .agy-inset-shell > [data-split-root] > [data-split-sash],
+body[data-has-browser-hole="true"] .browser-hole-opaque:not([data-has-browser-hole="true"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+body[data-has-browser-hole="true"] .agy-sheet[data-sheet-inset] :is([data-main-content-body], [data-side-panel-body], [data-side-panel-strip]) {
+  box-shadow: none !important;
 }
 
 /* Clear, high-contrast text selection highlight (::selection) */
