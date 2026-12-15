@@ -890,6 +890,19 @@ html[data-av-mode="dark"] [data-av-stats-card="1"] :is(strong, b, h1, h2, h3, [c
 [role="menuitem"]:hover, [role="option"]:hover, [data-av-popover="1"] button:hover {
   background: rgba(139, 92, 246, 0.14) !important;
 }
+[data-av-sync-dark="1"] {
+  background: var(--av-popover-bg) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+  border-color: var(--av-border) !important;
+  color: var(--av-ink) !important;
+}
+[data-av-sync-dark="1"] :is(p, span, div, label, li, button) {
+  color: var(--av-ink);
+}
+[data-av-sync-dark="1"] button:hover {
+  background-color: rgba(139, 92, 246, 0.14) !important;
+}
 
 /* Sidebar & Header */
 .bg-sidebar {
@@ -980,12 +993,6 @@ pre {
   background: var(--av-code-bg) !important;
   border: 1px solid var(--av-border) !important;
   color: var(--av-ink) !important;
-}
-
-[data-av-sync-dark="1"] {
-  background: var(--av-popover-bg) !important;
-  color: var(--av-ink) !important;
-  border-color: var(--av-border) !important;
 }
 
 /* Top bar logos & icons */
@@ -2117,10 +2124,10 @@ const expr = REMOVE ? `
 
   function scanAndSync() {
     let synced = 0;
-    // Scan only relevant dialogs/menus/composer/headers (skip heavy #av-world-stage & already-checked elements!)
-    for (const el of document.querySelectorAll('div, section, main')) {
+    // Scan dialogs/menus/approval cards/composer/headers (skip heavy #av-world-stage & already-checked elements!)
+    for (const el of document.querySelectorAll('div, section, main, form, aside, article')) {
       if (el.hasAttribute('data-av-scanned')) continue;
-      if (el.closest('#av-world-stage, #av-psy-pet, #av-ext-effort, #av-world-controls, [data-testid="pane-titlebar-toolbar"], [data-testid="window-controls-reserve"], [data-testid="custom-window-controls"]')) continue;
+      if (el.closest('#av-world-stage, #av-psy-pet, #av-ext-effort, #av-world-controls, #av-launch-splash, pre, [data-testid="pane-titlebar-toolbar"], [data-testid="window-controls-reserve"], [data-testid="custom-window-controls"]')) continue;
       if (el.id === 'arctic-violet-lg-lens' || el.id === 'arctic-violet-lg-svg') continue;
       if (el.hasAttribute('data-av-dialog') || el.hasAttribute('data-av-popover')) {
         el.setAttribute('data-av-scanned', '1');
@@ -2142,7 +2149,7 @@ const expr = REMOVE ? `
         el.setAttribute('data-av-popover', '1'); synced++;
       } else if (el.clientWidth >= window.innerWidth * 0.45 && el.clientHeight >= window.innerHeight * 0.45 && !el.closest('[role="dialog"],[data-av-dialog]')) {
         el.setAttribute('data-av-clear', '1'); synced++;
-      } else if (!el.closest('.bg-sidebar') && !el.classList.contains('bg-sidebar') && !el.classList.contains('agy-user-bubble') && !el.classList.contains('surface-composer') && !el.classList.contains('surface-composer-card') && el.clientHeight < 140) {
+      } else if (!el.closest('.bg-sidebar') && !el.classList.contains('bg-sidebar') && !el.classList.contains('agy-user-bubble') && !el.classList.contains('surface-composer') && !el.classList.contains('surface-composer-card') && el.clientHeight > 0 && el.clientHeight < window.innerHeight * 0.65) {
         el.setAttribute(el.closest('[role="dialog"],[data-av-dialog]') ? 'data-av-pill' : 'data-av-sync-dark', '1');
         synced++;
       }
